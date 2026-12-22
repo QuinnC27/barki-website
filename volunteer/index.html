@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Volunteer with Barki Pet Grooming in Charlotte, NC. Help care for dogs, support the salon team, and gain hands-on experience with animals. Must be 16 or older.">
+    <link rel="canonical" href="https://barkisouthend.com/volunteer/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Barki Pet Grooming">
+    <meta property="og:title" content="Volunteer with Dogs in Charlotte, NC | Barki Pet Grooming">
+    <meta property="og:description" content="Volunteer with Barki Pet Grooming in Charlotte, NC. Gain hands-on experience with dogs. Must be 16 or older.">
+    <meta property="og:url" content="https://barkisouthend.com/volunteer/">
+    <meta property="og:image" content="https://barkisouthend.com/assets/social-share-logo-white.jpg">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Volunteer with Dogs in Charlotte, NC | Barki">
+    <meta name="twitter:description" content="Volunteer with Barki Pet Grooming in Charlotte, NC. Gain hands-on experience with dogs.">
+    <meta name="twitter:image" content="https://barkisouthend.com/assets/social-share-logo-white.jpg">
+    <title>Volunteer with Dogs in Charlotte, NC | Barki Pet Grooming</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="/styles.css?v=20261130c">
+    <style>
+      .volunteer-page {
+        background: var(--mist);
+        min-height: 100vh;
+      }
+
+      .volunteer-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 72px 24px 120px;
+      }
+
+      .volunteer-wrap .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 40px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 750;
+        transition: color 160ms ease;
+      }
+
+      .volunteer-wrap .back-link:hover {
+        color: var(--blue);
+      }
+
+      .volunteer-wrap .back-link::before {
+        content: "←";
+      }
+
+      .volunteer-header {
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 30px;
+      }
+
+      .volunteer-header h1 {
+        color: var(--charcoal);
+        font-size: 2.4rem;
+        font-weight: 850;
+        line-height: 1.1;
+        margin: 0 0 10px;
+      }
+
+      .volunteer-header p {
+        margin: 0;
+        color: #444;
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .age-requirement {
+        margin-bottom: 24px;
+        padding: 18px 20px;
+        border: 1px solid rgba(0, 79, 158, 0.18);
+        border-radius: 10px;
+        background: rgba(0, 79, 158, 0.05);
+      }
+
+      .age-requirement p {
+        margin: 0;
+        color: #1f314f;
+        line-height: 1.6;
+      }
+
+      .volunteer-card {
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--white);
+        padding: 22px;
+      }
+
+      .volunteer-card h2 {
+        margin: 0 0 8px;
+        color: var(--charcoal);
+        font-size: 1.2rem;
+      }
+
+      .volunteer-card .subtext {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .volunteer-form {
+        display: grid;
+        gap: 14px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .form-group {
+        display: grid;
+        gap: 6px;
+      }
+
+      .form-group label {
+        color: var(--charcoal);
+        font-size: 0.82rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--white);
+        color: var(--charcoal);
+        font: inherit;
+        font-size: 0.92rem;
+      }
+
+      .form-group textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(0, 79, 158, 0.12);
+      }
+
+      .age-confirm {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .age-confirm input {
+        margin-top: 2px;
+      }
+
+      .age-confirm label {
+        color: #444;
+        font-size: 0.9rem;
+        line-height: 1.55;
+      }
+
+      .apply-button {
+        min-height: 48px;
+        border: none;
+        border-radius: 8px;
+        background: var(--blue-deep);
+        color: var(--white);
+        font: inherit;
+        font-size: 0.93rem;
+        font-weight: 850;
+        cursor: pointer;
+      }
+
+      .form-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 560px) {
+        .volunteer-wrap {
+          padding: 48px 18px 100px;
+        }
+
+        .volunteer-header h1 {
+          font-size: 1.95rem;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body class="volunteer-page">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Barki home">
+        <img src="/assets/logo.png" alt="Barki Pet Salon logo">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#gallery">Gallery</a>
+        <a href="/#booking">Booking</a>
+        <a href="/store">Store</a>
+        <a href="/careers">Careers</a>
+        <a href="/volunteer">Volunteer</a>
+        <a href="/partnership">Partnership</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-phones">
+        <a class="header-phone" href="tel:9802632999"><span>Call</span>(980) 263-2999</a>
+        <a class="header-phone" href="sms:+18889167620"><span>Text</span>(888) 916-7620</a>
+      </div>
+    </header>
+
+    <main class="volunteer-wrap">
+      <a class="back-link" href="/">Back to Barki</a>
+
+      <div class="volunteer-header">
+        <p class="eyebrow">Volunteer</p>
+        <h1>Volunteer With Barki</h1>
+        <p>If you are interested in supporting our salon and community events, send us your details and we will follow up. Volunteer opportunities are weekends only.</p>
+      </div>
+
+      <section class="age-requirement" aria-label="Age requirement">
+        <p><strong>Age requirement:</strong> You must be at least 16 years of age to volunteer with Barki.</p>
+      </section>
+
+      <section class="age-requirement" aria-label="Weekend availability requirement">
+        <p><strong>Schedule:</strong> Volunteer opportunities are available on weekends only.</p>
+      </section>
+
+      <section class="volunteer-card" aria-label="Volunteer interest form">
+        <h2>Volunteer Interest Form</h2>
+        <p class="subtext">Complete this form and it will open an email draft addressed to support@barkisouthend.com.</p>
+
+        <form id="volunteerInterestForm" class="volunteer-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="volName">Full Name</label>
+              <input id="volName" name="name" type="text" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="volEmail">Email</label>
+              <input id="volEmail" name="email" type="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="volPhone">Phone</label>
+              <input id="volPhone" name="phone" type="tel" placeholder="(980) 555-0100" required>
+            </div>
+            <div class="form-group">
+              <label for="volWeekend">Preferred Weekend</label>
+              <select id="volWeekend" name="weekendPreference" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+                <option value="Either Saturday or Sunday">Either Saturday or Sunday</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="volInterest">How would you like to help?</label>
+            <textarea id="volInterest" name="interest" placeholder="Tell us about your interests or relevant experience..." required></textarea>
+          </div>
+
+          <div class="age-confirm">
+            <input id="volAgeConfirm" name="ageConfirm" type="checkbox" required>
+            <label for="volAgeConfirm">I confirm I am 16 years of age or older.</label>
+          </div>
+
+          <button type="submit" class="apply-button">Send Volunteer Interest</button>
+          <p class="form-note">If an email app does not open, send your details directly to <a href="mailto:support@barkisouthend.com">support@barkisouthend.com</a>.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <img src="/assets/logo.png" alt="Barki Pet Salon logo">
+      <p>Where Every Pet Feels Royal</p>
+      <p class="footer-phones">Call <a href="tel:9802632999">(980) 263-2999</a><br>Text <a href="sms:+18889167620">(888) 916-7620</a></p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/barkipetsalons/" target="_blank" rel="noopener" aria-label="Barki on Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/BarkiPetSalonClt" target="_blank" rel="noopener" aria-label="Barki on Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+      </div>
+      <p class="footer-links">
+        <a href="/store">Store</a>
+        <a href="/careers">Careers</a>
+        <a href="/volunteer">Volunteer</a>
+        <a href="/partnership">Partnership</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </p>
+    </footer>
+
+    <script>
+      const volunteerForm = document.getElementById("volunteerInterestForm");
+
+      if (volunteerForm) {
+        volunteerForm.addEventListener("submit", function(event) {
+          event.preventDefault();
+
+          const name = document.getElementById("volName").value.trim();
+          const email = document.getElementById("volEmail").value.trim();
+          const phone = document.getElementById("volPhone").value.trim();
+          const weekendPreference = document.getElementById("volWeekend").value;
+          const interest = document.getElementById("volInterest").value.trim();
+          const ageConfirmed = document.getElementById("volAgeConfirm").checked;
+
+          if (!name || !email || !phone || !weekendPreference || !interest || !ageConfirmed) {
+            alert("Please complete all fields and confirm that you are 16 years of age or older.");
+            return;
+          }
+
+          const subject = encodeURIComponent("Volunteer Interest - " + name);
+          const body = encodeURIComponent(
+            "Name: " + name + "\n" +
+            "Email: " + email + "\n" +
+            "Phone: " + phone + "\n" +
+            "Weekend Preference: " + weekendPreference + "\n" +
+            "Age Confirmation: 16+ confirmed\n" +
+            "\nInterest Details:\n" + interest
+          );
+
+          window.location.href = "mailto:support@barkisouthend.com?subject=" + subject + "&body=" + body;
+        });
+      }
+    </script>
+      <script src="/script.js?v=20261130b" defer></script>
+  </body>
+</html>

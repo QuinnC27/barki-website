@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /marketing/
+
+Sitemap: https://barkisouthend.com/sitemap.xml

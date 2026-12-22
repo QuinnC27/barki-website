@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pup Cup Dog Party — Barki</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        background: #f0ece3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        font-family: 'Nunito', Arial, sans-serif;
+        padding: 24px;
+      }
+
+      .sign {
+        background: #001f5b;
+        border-radius: 24px;
+        width: 100%;
+        max-width: 560px;
+        overflow: hidden;
+        box-shadow: 0 24px 64px rgba(0,0,0,0.3);
+        border: 6px solid #b88a3b;
+        position: relative;
+      }
+
+      /* Confetti dots */
+      .sign::before {
+        content: "🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾";
+        position: absolute;
+        top: 10px;
+        left: 0; right: 0;
+        text-align: center;
+        font-size: 14px;
+        opacity: 0.18;
+        letter-spacing: 6px;
+        pointer-events: none;
+      }
+
+      .top-bar {
+        background: #b88a3b;
+        padding: 10px 24px;
+        text-align: center;
+      }
+
+      .top-bar p {
+        color: #fff;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .body {
+        padding: 36px 32px 40px;
+        text-align: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .ice-cream {
+        font-size: 72px;
+        line-height: 1;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+      }
+
+      .label {
+        color: #b88a3b;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        color: #ffffff;
+        font-size: 54px;
+        font-weight: 900;
+        line-height: 1.0;
+        margin-bottom: 6px;
+        text-shadow: 0 3px 12px rgba(0,0,0,0.3);
+      }
+
+      h1 span {
+        color: #b88a3b;
+      }
+
+      .subtitle {
+        color: #c8d8f0;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 32px;
+      }
+
+      .divider {
+        width: 60px;
+        height: 3px;
+        background: #b88a3b;
+        border-radius: 2px;
+        margin: 0 auto 32px;
+      }
+
+      /* Date/Time card */
+      .details-card {
+        background: rgba(255,255,255,0.07);
+        border: 2px solid rgba(184,138,59,0.4);
+        border-radius: 16px;
+        padding: 24px 20px;
+        margin-bottom: 24px;
+      }
+
+      .detail-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .detail-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .detail-icon {
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+
+      .detail-text {
+        text-align: left;
+      }
+
+      .detail-label {
+        color: #b88a3b;
+        font-size: 11px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+
+      .detail-value {
+        color: #ffffff;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      /* Free badge */
+      .free-badge {
+        display: inline-block;
+        background: #b88a3b;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 8px 20px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+
+      /* Paw row */
+      .paw-row {
+        color: rgba(255,255,255,0.15);
+        font-size: 22px;
+        letter-spacing: 4px;
+        margin-bottom: 28px;
+      }
+
+      /* Location strip */
+      .location {
+        background: rgba(255,255,255,0.06);
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+      }
+
+      .location p {
+        color: #c8d8f0;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.6;
+      }
+
+      .location a {
+        color: #b88a3b;
+        text-decoration: none;
+      }
+
+      /* Barki logo text */
+      .logo-footer {
+        color: rgba(255,255,255,0.35);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .logo-footer span {
+        color: #b88a3b;
+      }
+
+      @media print {
+        body { background: white; padding: 0; }
+        .sign { box-shadow: none; max-width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sign">
+
+      <div class="top-bar">
+        <p>Barki Pet Grooming Salon · Charlotte, NC</p>
+      </div>
+
+      <div class="body">
+
+        <div class="ice-cream">🍦🐶🍦</div>
+
+        <p class="label">You're Invited</p>
+
+        <h1>Pup Cup<br><span>Dog Party</span></h1>
+        <p class="subtitle">Treats · Tail Wags · Good Vibes</p>
+
+        <div class="divider"></div>
+
+        <div class="details-card">
+          <div class="detail-row">
+            <div class="detail-icon">📅</div>
+            <div class="detail-text">
+              <p class="detail-label">When</p>
+              <p class="detail-value">Saturday & Sunday</p>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">⏰</div>
+            <div class="detail-text">
+              <p class="detail-label">Time</p>
+              <p class="detail-value">12:00 PM – 3:00 PM</p>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">📍</div>
+            <div class="detail-text">
+              <p class="detail-label">Location</p>
+              <p class="detail-value">141 New Bern St, Suite B<br>Charlotte, NC 28209</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="free-badge">🐾 Free for All Dogs &amp; Their People 🐾</div>
+
+        <div class="paw-row">🐾 🐾 🐾 🐾 🐾</div>
+
+        <div class="location">
+          <p>
+            Book a grooming appointment while you're here!<br>
+            <a href="https://www.barkisouthend.com">www.barkisouthend.com</a> &nbsp;·&nbsp; <a href="tel:9802632999">(980) 263-2999</a>
+          </p>
+        </div>
+
+        <p class="logo-footer">Hosted by <span>Barki</span> Pet Grooming Salon</p>
+
+      </div>
+    </div>
+  </body>
+</html>

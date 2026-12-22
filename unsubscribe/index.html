@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unsubscribe — Barki Pet Grooming Salon</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: #f6f7f8;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #1c2430;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e6e2d8;
+        border-radius: 10px;
+        overflow: hidden;
+        max-width: 480px;
+        width: 100%;
+      }
+      .header {
+        background: #001f5b;
+        padding: 28px 20px;
+        text-align: center;
+      }
+      .header img { width: 200px; max-width: 100%; height: auto; }
+      .body { padding: 36px 32px; }
+      h1 {
+        font-size: 22px;
+        color: #001f5b;
+        margin-bottom: 12px;
+        line-height: 1.3;
+      }
+      p {
+        font-size: 15px;
+        color: #334155;
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #001f5b;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      input[type="email"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        font-size: 15px;
+        color: #1c2430;
+        margin-bottom: 20px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      input[type="email"]:focus { border-color: #001f5b; }
+      button[type="submit"] {
+        width: 100%;
+        padding: 14px;
+        background: #001f5b;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button[type="submit"]:hover { background: #004f9e; }
+      .footer {
+        text-align: center;
+        padding: 16px;
+        font-size: 12px;
+        color: #94a3b8;
+        border-top: 1px solid #f0ede7;
+      }
+      .success {
+        display: none;
+        text-align: center;
+        padding: 36px 32px;
+      }
+      .success .icon { font-size: 48px; margin-bottom: 16px; }
+      .success h2 { font-size: 20px; color: #001f5b; margin-bottom: 10px; }
+      .success p { color: #334155; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <img src="https://barkisouthend.com/assets/social-share-logo-white.jpg" alt="Barki Pet Grooming Salon">
+      </div>
+
+      <div class="body" id="form-section">
+        <h1>Unsubscribe from Barki Emails</h1>
+        <p>Enter your email address below and we'll remove you from our list. You won't hear from us again.</p>
+        <form action="https://api.web3forms.com/submit" method="POST" id="unsub-form">
+          <input type="hidden" name="access_key" value="bee87c16-89dc-4ae1-8082-0e56ff1e67c4">
+          <input type="hidden" name="subject" value="Unsubscribe Request">
+          <input type="hidden" name="redirect" value="https://barkisouthend.com/unsubscribe?success=1">
+          <label for="email">Your Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <button type="submit">Unsubscribe Me</button>
+        </form>
+      </div>
+
+      <div class="success" id="success-section">
+        <div class="icon">✅</div>
+        <h2>You're unsubscribed</h2>
+        <p>We've received your request and will remove you from our list within 24 hours.</p>
+      </div>
+
+      <div class="footer">
+        141 New Bern Street Suite B · Charlotte, NC 28209 · (980) 263-2999
+      </div>
+    </div>
+
+    <script>
+      // Show success message if redirected back with ?success=1
+      if (new URLSearchParams(window.location.search).get('success') === '1') {
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('success-section').style.display = 'block';
+      }
+    </script>
+  </body>
+</html>
