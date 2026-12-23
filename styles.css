@@ -3371,3 +3371,25 @@ body::before {
     radial-gradient(600px 360px at 100% 0%, rgba(255, 255, 255, 0.35), transparent 70%),
     linear-gradient(160deg, rgba(255, 231, 212, 0.7) 0%, rgba(255, 217, 192, 0.7) 100%);
 }
+
+/* Holiday garland, lights and ornaments along the top of the hero photo arch (remove after the holidays).
+   Sits in the same grid cell as the arch so it scales with it. */
+.arch-decor {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+  pointer-events: none;
+}
+.hero-media:has(.arch-decor) .arch-solo {
+  grid-area: 1 / 1;
+}
+.arch-decor img {
+  width: 106.667%;
+  max-width: none;
+  margin: -3.333% 0 0 -3.333%;
+  filter: drop-shadow(0 6px 8px rgba(20, 40, 20, 0.22));
+}
