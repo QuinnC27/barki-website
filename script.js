@@ -189,7 +189,6 @@ function getSalonStatus() {
   const announcements = [
     { text: label, href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573', isStatus: true },
     { text: 'Now an Animal Behavior College partner facility', href: '#abc-partner' },
-    { text: 'Coming Soon · Barki Lake Wylie at Laurel Oak Farm', href: '/lake-wylie/' },
     { text: 'New clients welcome · Book your visit online', href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573' },
     { text: 'See fresh transformations on Instagram', href: 'https://www.instagram.com/barkipetsalons/' }
   ];
@@ -598,7 +597,7 @@ function getSalonStatus() {
   watched.forEach(function (el) { observer.observe(el); });
 }());
 
-// Rotate the hero arch photos (including the Lake Wylie slide) and sync the badge text
+// Rotate the hero arch photos and sync the badge text
 (function initHeroSlides() {
   // Drop time-limited slides (e.g. event flyers) once their data-hide-after date (YYYY-MM-DD, last day shown) has passed
   const today = new Date();
