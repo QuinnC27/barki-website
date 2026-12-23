@@ -3393,3 +3393,73 @@ body::before {
   margin: -3.333% 0 0 -3.333%;
   filter: drop-shadow(0 6px 8px rgba(20, 40, 20, 0.22));
 }
+
+/* "Happy Holidays" ribbon hanging from the arch garland, under the bow */
+.arch-greeting {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-top: 10.5%;
+  padding: 0.28em 1.1em 0.34em;
+  translate: -50% 0;
+  background: linear-gradient(180deg, #d92631 0%, #a80f19 100%);
+  color: #fff8ec;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.1vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(232, 192, 104, 0.9) inset, 0 8px 18px rgba(120, 10, 20, 0.3);
+  text-shadow: 0 1px 2px rgba(80, 0, 10, 0.35);
+}
+.arch-greeting::before,
+.arch-greeting::after {
+  position: absolute;
+  top: 0.35em;
+  z-index: -1;
+  width: 1.1em;
+  height: 100%;
+  background: #8f0b13;
+  content: "";
+}
+.arch-greeting::before {
+  left: -0.75em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+}
+.arch-greeting::after {
+  right: -0.75em;
+  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+
+/* Kiki with two pups, softly behind the left side of the hero with feathered edges */
+.hero::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(56%, 900px);
+  z-index: 0;
+  background: url("/assets/kiki-grooming.jpg") center 30% / cover no-repeat;
+  opacity: 0.3;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  content: "";
+  pointer-events: none;
+}
+.hero-inner {
+  z-index: 1;
+}
+@media (max-width: 920px) {
+  .hero::after {
+    width: 100%;
+    opacity: 0.2;
+  }
+}
