@@ -3463,3 +3463,73 @@ body::before {
     opacity: 0.2;
   }
 }
+
+/* Kiki with two pups, feathered, fixed on the left side behind every page (the Barki logo stays centered) */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: min(60vh, 46vw);
+  z-index: -2;
+  pointer-events: none;
+  background: url("/assets/kiki-grooming.jpg") right center / cover no-repeat;
+  opacity: 0.32;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+@media (max-width: 700px) {
+  body::after { width: 100%; opacity: 0.16; background-position: center top; }
+}
+
+/* Barki event table photo, feathered, fixed on the right side behind every page (mirrors Kiki on the left) */
+html::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(72vh, 46vw);
+  z-index: -2;
+  pointer-events: none;
+  background: url("/assets/barki-event-table.jpg") 56% center / cover no-repeat;
+  opacity: 0.2;
+  mask-image:
+    linear-gradient(270deg, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(270deg, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  -webkit-mask-composite: source-in;
+}
+@media (max-width: 700px) {
+  html::after { display: none; }
+}
+
+/* Four Barki pups in fall bandanas: centered above the big BARKI watermark, soft oval fade on every edge */
+html::before {
+  content: "";
+  position: fixed;
+  top: 5vh;
+  left: 50%;
+  width: min(42vw, 58vh);
+  aspect-ratio: 4 / 3;
+  transform: translateX(-50%);
+  z-index: -2;
+  pointer-events: none;
+  background: url("/assets/barki-fall-pups.jpg") center / cover no-repeat;
+  opacity: 0.26;
+  mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
+}
+@media (max-width: 700px) {
+  html::before { display: none; }
+}
