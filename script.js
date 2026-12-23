@@ -186,12 +186,19 @@ function getSalonStatus() {
 
   // Add, remove, or reorder announcements here. The live salon status always
   // appears first; each announcement can link to any page or booking URL.
+  // Optional `until: 'YYYY-MM-DD'` hides a seasonal announcement after that day.
   const announcements = [
     { text: label, href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573', isStatus: true },
-    { text: 'Now an Animal Behavior College partner facility', href: '#abc-partner' },
-    { text: 'New clients welcome · Book your visit online', href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573' },
-    { text: 'See fresh transformations on Instagram', href: 'https://www.instagram.com/barkipetsalons/' }
-  ];
+    { text: 'Happy holidays from the whole Barki pack!', href: '#cozy-season', until: '2027-01-01' },
+    { text: 'New year, fresh pup · Book a winter refresh', href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573', until: '2027-02-28' },
+    { text: 'New clients always welcome · Book online anytime', href: 'https://book.daysmart.com/booking/service?DSID=DC-2364573' },
+    { text: 'Proud Animal Behavior College partner facility', href: '#abc-partner' },
+    { text: 'See happy transformations on Instagram', href: 'https://www.instagram.com/barkipetsalons/' }
+  ].filter(function (announcement) {
+    if (!announcement.until) return true;
+    const parts = announcement.until.split('-').map(Number);
+    return new Date() < new Date(parts[0], parts[1] - 1, parts[2] + 1);
+  });
 
   document.querySelectorAll('[data-announcement-rotator]').forEach(function (rotator) {
     const text = rotator.querySelector('[data-announcement-text]');
