@@ -3755,3 +3755,33 @@ html::before {
   pointer-events: none;
 }
 
+/* Silent looping video of Kiki holding a pup, in the same feathered spot on the left of the hero
+   (it replaces the still Kiki photo there; the still comes back for reduced-motion visitors) */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: min(56%, 900px);
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.32;
+  -webkit-mask-image:
+    linear-gradient(90deg, #000 0%, #000 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, #000 0%, #000 45%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 18%, #000 75%, transparent 100%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.hero:has(.hero-video) .hero::after, .hero:has(.hero-video)::after { display: none; }
+@media (max-width: 920px) {
+  .hero-video { width: 100%; opacity: 0.2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
+  .hero:has(.hero-video)::after { display: block; }
+}
