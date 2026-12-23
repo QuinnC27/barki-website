@@ -3533,3 +3533,226 @@ html::before {
 @media (max-width: 700px) {
   html::before { display: none; }
 }
+
+/* Service cards with character: each card gets its own color, a stitched collar-style edge,
+   a big heart-pad paw tucked in the corner, a ringed icon, and the price on a little pet ID tag */
+.service-card {
+  --accent: var(--gold-deep);
+  --accent-soft: var(--gold-soft);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.service-card:nth-child(6n + 2) { --accent: var(--coral-deep); --accent-soft: var(--peach); }
+.service-card:nth-child(6n + 3) { --accent: #b23a55; --accent-soft: var(--blush); }
+.service-card:nth-child(6n + 4) { --accent: #8a6312; --accent-soft: var(--butter); }
+.service-card:nth-child(6n + 5) { --accent: #3f6b34; --accent-soft: #e3f1dc; }
+.service-card:nth-child(6n + 6) { --accent: var(--royal); --accent-soft: #e4ecff; }
+.service-feature { --accent: var(--coral-deep); --accent-soft: #fff; }
+
+/* stitched edge, like the seam on a collar */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  z-index: -1;
+  border: 2px dashed var(--accent);
+  border-radius: calc(var(--radius) - 8px);
+  opacity: 0.22;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.service-card:hover::before { opacity: 0.45; }
+
+/* oversized heart-pad paw peeking out of the bottom right corner */
+.service-card::after {
+  content: "";
+  position: absolute;
+  right: -26px;
+  bottom: -30px;
+  width: 150px;
+  height: 150px;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0.08;
+  transform: rotate(-22deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transition: transform 400ms var(--ease), opacity 240ms ease;
+}
+.service-card:hover::after { opacity: 0.14; transform: rotate(-10deg) scale(1.06); }
+
+/* ringed icon */
+.service-card .service-icon {
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-soft) 45%, transparent), 0 0 0 7px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* headline with a little brush-stroke underline in the card color */
+.service-card h3 {
+  display: inline;
+  align-self: flex-start;
+  background: linear-gradient(transparent 68%, color-mix(in srgb, var(--accent-soft) 85%, transparent) 68%, color-mix(in srgb, var(--accent-soft) 85%, transparent) 92%, transparent 92%);
+  padding: 0 4px;
+  margin-left: -4px;
+}
+.service-feature h3 {
+  background: linear-gradient(transparent 68%, rgba(255, 255, 255, 0.75) 68%, rgba(255, 255, 255, 0.75) 92%, transparent 92%);
+}
+
+/* the price sits on a pet ID tag */
+.service-card .price strong {
+  position: relative;
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 14px 2px 26px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: rotate(-3deg);
+  transition: transform 300ms var(--ease);
+}
+.service-card .price strong::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.service-card:hover .price strong { transform: rotate(2deg); }
+.service-meta { border-top-style: dashed; }
+.service-card .service-link { color: var(--accent); }
+.service-card .service-link:hover { color: var(--navy); }
+
+@media (prefers-reduced-motion: reduce) {
+  .service-card::after, .service-card .price strong { transition: none; }
+}
+
+/* Site-wide card character, the quieter sibling of the service cards:
+   a fine stitched edge on every card, and on content cards a faint heart-pad paw in the corner.
+   Repeated cards cycle through the same five accent colors as the services. */
+.more-card, .steps li, .season-tips li, .section-warm .review, .partner-card,
+.tip-card, .kiki-card, .opening-card, .application-card, .volunteer-card,
+.partners-card, .store-card, .legal-contact-card {
+  --accent: var(--gold-deep);
+  position: relative;
+  isolation: isolate;
+}
+.more-card:nth-child(5n + 2), .steps li:nth-child(5n + 2), .season-tips li:nth-child(5n + 2), .section-warm .review:nth-child(5n + 2), .tip-card:nth-of-type(5n + 2), .opening-card:nth-of-type(5n + 2) { --accent: var(--coral-deep); }
+.more-card:nth-child(5n + 3), .steps li:nth-child(5n + 3), .season-tips li:nth-child(5n + 3), .section-warm .review:nth-child(5n + 3), .tip-card:nth-of-type(5n + 3), .opening-card:nth-of-type(5n + 3) { --accent: #b23a55; }
+.more-card:nth-child(5n + 4), .steps li:nth-child(5n + 4), .tip-card:nth-of-type(5n + 4) { --accent: #3f6b34; }
+.more-card:nth-child(5n + 5), .steps li:nth-child(5n + 5), .tip-card:nth-of-type(5n + 5) { --accent: var(--royal); }
+
+/* stitched edge (reviews use ::before for their quote mark, so theirs is on ::after) */
+.more-card::before, .steps li::before, .season-tips li::before, .section-warm .review::after, .partner-card::before,
+.tip-card::before, .kiki-card::before, .opening-card::before, .application-card::before, .volunteer-card::before,
+.partners-card::before, .store-card::before, .legal-contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  z-index: -1;
+  border: 1.5px dashed var(--accent);
+  border-radius: inherit;
+  opacity: 0.16;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+.more-card:hover::before, .steps li:hover::before, .season-tips li:hover::before, .section-warm .review:hover::after,
+.tip-card:hover::before, .opening-card:hover::before, .partner-card:hover::before { opacity: 0.34; }
+
+/* faint paw in the corner, content cards only (forms and legal boxes stay plain) */
+.more-card, .steps li, .tip-card, .store-card, .kiki-card { overflow: hidden; }
+.more-card::after, .steps li::after, .tip-card::after, .store-card::after, .kiki-card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 104px;
+  height: 104px;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0.05;
+  transform: rotate(-22deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transition: transform 400ms var(--ease), opacity 240ms ease;
+}
+.more-card:hover::after, .steps li:hover::after, .tip-card:hover::after {
+  opacity: 0.1;
+  transform: rotate(-10deg) scale(1.05);
+}
+
+/* matching accents: step numbers, tip numbers and the little arrows pick up their card's color */
+.steps li .step-num, .tip-card .tip-num { color: var(--accent); }
+.more-card .more-arrow { color: var(--accent); }
+.more-card:hover, .tip-card:hover, .opening-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .more-card::after, .steps li::after, .tip-card::after { transition: none; }
+}
+
+/* More corner paws: the same faint heart-pad paw on the remaining cards, sized to each card */
+.season-tips li, .opening-card, .application-card, .volunteer-card, .partners-card,
+.legal-contact-card, .partner-card, .hours-card { overflow: hidden; }
+.hours-card { position: relative; isolation: isolate; --accent: var(--gold-deep); }
+.season-tips li::after, .opening-card::after, .application-card::after, .volunteer-card::after,
+.partners-card::after, .legal-contact-card::after, .partner-card::after, .hours-card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -22px;
+  width: 104px;
+  height: 104px;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0.05;
+  transform: rotate(-22deg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+  transition: transform 400ms var(--ease), opacity 240ms ease;
+}
+/* small cards get a small paw, big panels a bigger one */
+.season-tips li::after, .opening-card::after { width: 78px; height: 78px; right: -14px; bottom: -18px; }
+.application-card::after, .volunteer-card::after, .partners-card::after,
+.partner-card::after, .hours-card::after { width: 170px; height: 170px; right: -30px; bottom: -36px; }
+.season-tips li:hover::after, .opening-card:hover::after, .partner-card:hover::after, .hours-card:hover::after {
+  opacity: 0.1;
+  transform: rotate(-10deg) scale(1.05);
+}
+
+/* reviews already use both pseudo-elements, so their paw is a background layer */
+.section-warm .review { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23b9472c' fill-opacity='0.06' transform='rotate(-22 15 15)'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3C/svg%3E") right -18px bottom -22px / 104px 104px no-repeat, var(--white); }
+.section-warm .review:nth-child(5n + 2) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%23b23a55' fill-opacity='0.06' transform='rotate(-22 15 15)'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3C/svg%3E") right -18px bottom -22px / 104px 104px no-repeat, var(--white); }
+.section-warm .review:nth-child(5n + 3) { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cg fill='%2394691f' fill-opacity='0.06' transform='rotate(-22 15 15)'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate(-28 4 10)'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate(-10 10.4 4.2)'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate(10 19.6 4.2)'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate(28 26 10)'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3C/svg%3E") right -18px bottom -22px / 104px 104px no-repeat, var(--white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .season-tips li::after, .opening-card::after, .partner-card::after, .hours-card::after { transition: none; }
+}
+
+/* Footer banner: dainty groomer pattern (paws from the top of the home page, plus grooming tools) */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  /* dainty groomer pattern: heart-pad paws, scissors, combs, bones and bath bubbles */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='%23ce000e' fill-opacity='0.3' transform='translate%2814 16%29 rotate%28-18%29 scale%280.62%29'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate%28-28 4 10%29'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate%28-10 10.4 4.2%29'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate%2810 19.6 4.2%29'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate%2828 26 10%29'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ce000e' stroke-opacity='0.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate%2892 14%29 rotate%2824%29 scale%281.3%29'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/g%3E%3Cg fill='%23ce000e' fill-opacity='0.3' transform='translate%28150 30%29 rotate%2814%29 scale%280.62%29'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate%28-28 4 10%29'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate%28-10 10.4 4.2%29'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate%2810 19.6 4.2%29'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate%2828 26 10%29'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ce000e' stroke-opacity='0.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate%2840 70%29 rotate%280%29 scale%281.3%29'%3E%3Ccircle cx='8' cy='14' r='5.5'/%3E%3Ccircle cx='17' cy='7' r='3.4'/%3E%3Ccircle cx='18.5' cy='16.5' r='2'/%3E%3C/g%3E%3Cg fill='%23ce000e' fill-opacity='0.3' transform='translate%28110 78%29 rotate%28-30%29 scale%281.15%29'%3E%3Cpath d='M6.5 8.5a2.6 2.6 0 1 1 1.8-4.4 2.6 2.6 0 1 1 4.4 1.8L18.1 11.3a2.6 2.6 0 1 1 4.4 1.8 2.6 2.6 0 1 1-1.8 4.4 2.6 2.6 0 1 1-4.4-1.8L10.9 10.3a2.6 2.6 0 1 1-4.4-1.8z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ce000e' stroke-opacity='0.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate%28166 96%29 rotate%28-16%29 scale%281.3%29'%3E%3Cpath d='M2 7h20v3.5H2z'/%3E%3Cpath d='M4 10.5V17M7.5 10.5V17M11 10.5V17M14.5 10.5V17M18 10.5V17M21 10.5V15'/%3E%3C/g%3E%3Cg fill='%23ce000e' fill-opacity='0.3' transform='translate%2870 128%29 rotate%2810%29 scale%280.62%29'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate%28-28 4 10%29'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate%28-10 10.4 4.2%29'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate%2810 19.6 4.2%29'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate%2828 26 10%29'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ce000e' stroke-opacity='0.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate%2814 140%29 rotate%28-60%29 scale%281.15%29'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12'/%3E%3C/g%3E%3Cg fill='none' stroke='%23ce000e' stroke-opacity='0.32' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate%28128 140%29 rotate%280%29 scale%281.15%29'%3E%3Ccircle cx='8' cy='14' r='5.5'/%3E%3Ccircle cx='17' cy='7' r='3.4'/%3E%3Ccircle cx='18.5' cy='16.5' r='2'/%3E%3C/g%3E%3Cg fill='%23ce000e' fill-opacity='0.3' transform='translate%28176 160%29 rotate%28-22%29 scale%280.55%29'%3E%3Cellipse cx='4' cy='10' rx='3.1' ry='3.9' transform='rotate%28-28 4 10%29'/%3E%3Cellipse cx='10.4' cy='4.2' rx='3.3' ry='4.2' transform='rotate%28-10 10.4 4.2%29'/%3E%3Cellipse cx='19.6' cy='4.2' rx='3.3' ry='4.2' transform='rotate%2810 19.6 4.2%29'/%3E%3Cellipse cx='26' cy='10' rx='3.1' ry='3.9' transform='rotate%2828 26 10%29'/%3E%3Cpath d='M15 27.5C8.5 23 6 19.5 6 16.2 6 13.4 8 11.5 10.5 11.5c2 0 3.5 1.1 4.5 2.7 1-1.6 2.5-2.7 4.5-2.7 2.5 0 4.5 1.9 4.5 4.7 0 3.3-2.5 6.8-9 11.3z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 230px 230px;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  pointer-events: none;
+}
+
